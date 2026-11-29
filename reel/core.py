@@ -231,14 +231,19 @@ def age_label(day, today):
     return "1 YEAR AGO" if years == 1 else f"{years} YEARS AGO"
 
 
-def measure_orbitron(ctx, title, size):
+def measure_orbitron(ctx, title, size, tracking=0.0):
     glyphs = []
     cursor = 0.0
     for ch in title:
         lay = layout(ctx, ch, size, "bold", font="Orbitron")
         tw, th = lay.get_pixel_size()
         glyphs.append((ch, lay, tw, th, cursor))
-        cursor += tw if ch != " " else size * 0.32
+        if ch == " ":
+            cursor += size * 0.32
+        else:
+            cursor += tw + tracking
+    if title and not title.endswith(" ") and tracking:
+        cursor -= tracking
     return glyphs, cursor
 
 
