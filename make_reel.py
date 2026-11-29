@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the coding-agent, LLM, and daily Japanese YouTube reels."""
+"""Build the coding-agent, LLM, Gemini price, and daily Japanese YouTube reels."""
 
 import sys
 from datetime import datetime, timedelta, timezone
@@ -7,6 +7,8 @@ from datetime import datetime, timedelta, timezone
 from reel.agents import draw as draw_agents
 from reel.core import render
 from reel.data import load_agents, load_models
+from reel.gemini import draw as draw_gemini
+from reel.gemini import load_gemini
 from reel.japanese import draw as draw_japanese
 from reel.japanese import clip_length as japanese_length
 from reel.japanese import load_japanese
@@ -56,6 +58,14 @@ def main():
         print(
             "wrote",
             render(models, today, "llm_models_update", "LLM Models Update", draw_models),
+            flush=True,
+        )
+    if want("gemini_price"):
+        models = load_gemini(today, yesterday)
+        dump(models)
+        print(
+            "wrote",
+            render(models, today, "gemini_price", "GEMINI 4 PRICE", draw_gemini),
             flush=True,
         )
     if want("japanese_youtube"):
